@@ -1,4 +1,4 @@
-import { certificateFields, certificateSvg, FONTS } from "/certificate.js";
+import { certificateFields, certificateSvg, FONTS } from "./certificate.js";
 
 const form = document.querySelector("#verification");
 const idInput = document.querySelector("#certificate-id");
@@ -65,7 +65,7 @@ function show(status, title, description, data = {}) {
 }
 
 function verificationUrl(id, registry) {
-    const url = new URL("/", location.origin);
+    const url = new URL(location.pathname, location.origin);
     url.searchParams.set("id", id);
     url.searchParams.set("registry", registry);
     return url.href;
@@ -81,7 +81,8 @@ async function verify(id, file) {
     let provider;
 
     try {
-        const response = await fetch("/deployment.json");
+        if (!window.ethers) throw new Error("Run npm install and restart the verifier to load the registry library.");
+        const response = await fetch("./deployment.json");
         if (!response.ok) throw new Error("Deploy the registry with npm run deploy.");
         const config = await response.json();
         provider = new ethers.JsonRpcProvider(config.rpc);
@@ -164,7 +165,7 @@ download.addEventListener("click", async () => {
     actionStatus.textContent = "Preparing PDF…";
     try {
         await document.fonts.ready;
-        const { downloadCertificate } = await import("/certificate-pdf.js");
+        const { downloadCertificate } = await import("./certificate-pdf.js");
         const snapshot = new DOMParser().parseFromString(certificateSvg(data), "image/svg+xml").documentElement;
         await downloadCertificate(snapshot, data);
         if (current === data) actionStatus.textContent = "Certificate PDF downloaded.";
@@ -221,7 +222,11 @@ zoom.addEventListener("click", () => {
 });
 
 renderCertificate();
-Promise.allSettled(Object.keys(FONTS).map((font) => document.fonts.load(`16px "${font}"`))).then(renderCertificate);
+fullscreen.disabled = false;
+submit.disabled = false;
+if (document.fonts) {
+    Promise.allSettled(Object.keys(FONTS).map((font) => document.fonts.load(`16px "${font}"`))).then(renderCertificate);
+}
 const targetId = lookup.get("id");
 if (targetId?.trim()) {
     idInput.value = targetId;

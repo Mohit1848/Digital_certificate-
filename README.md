@@ -64,6 +64,7 @@ For your own document, substitute its actual PDF path and choose a unique, case-
 | Symptom | What to check |
 | --- | --- |
 | Browser cannot open the page | Keep `npm.cmd start` running and open <http://127.0.0.1:8080>. |
+| Certificate preview stays blank or shows its startup message | Run `npm.cmd install` in the current checkout, restart `npm.cmd start`, then refresh <http://127.0.0.1:8080> in Chrome or Edge. The Node server supplies the preview scripts and registry configuration. |
 | Verification unavailable or RPC connection refused | Start Ganache on port 7545 with chain ID 1337. Run `npm.cmd run deploy` again if the local chain was restarted or reset. |
 | `ENOENT` when issuing a document | Use a real PDF path. From the project folder, `.\output\pdf\inspection-original.pdf` is a working example. |
 | `Duplicate ID` or `Already revoked` | Use a new ID. To reset the demo, run `npm.cmd run deploy` to create a fresh registry. |

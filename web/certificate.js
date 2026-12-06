@@ -1,9 +1,9 @@
 export const PAGE = { width: 1188, height: 840 };
 export const FONTS = {
-    Cinzel: "/fonts/cinzel.woff",
-    "Playfair Display": "/fonts/playfair-display.woff",
-    Inter: "/fonts/inter.woff",
-    "JetBrains Mono": "/fonts/jetbrains-mono.woff"
+    Cinzel: "./fonts/cinzel.woff",
+    "Playfair Display": "./fonts/playfair-display.woff",
+    Inter: "./fonts/inter.woff",
+    "JetBrains Mono": "./fonts/jetbrains-mono.woff"
 };
 
 const palette = {
@@ -24,7 +24,9 @@ const utc = new Intl.DateTimeFormat("en-GB", {
 });
 const formatDate = (value) => value ? `${utc.format(value)} UTC` : undefined;
 const context = document.createElement("canvas").getContext("2d");
-const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+const graphemes = typeof Intl.Segmenter === "function"
+    ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
+    : null;
 
 function escapeXml(value) {
     return String(value).replace(/[&<>"']/g, (character) => ({
@@ -45,7 +47,7 @@ function fitText(value, font, size, width, maxLines = 1) {
     if (fits(text)) return [text];
 
     const lines = [];
-    const chars = Array.from(graphemes.segment(text), ({ segment }) => segment);
+    const chars = graphemes ? Array.from(graphemes.segment(text), ({ segment }) => segment) : Array.from(text);
     let start = 0;
     while (start < chars.length && lines.length < maxLines) {
         let end = start;

@@ -1,4 +1,4 @@
-import { FONTS, PAGE } from "/certificate.js";
+import { FONTS, PAGE } from "./certificate.js";
 
 function loadScript(url) {
     return new Promise((resolve, reject) => {
@@ -16,8 +16,8 @@ function loadScript(url) {
 let resources;
 function loadResources() {
     resources ??= Promise.all([
-        window.PDFDocument || loadScript("/pdfkit.js"),
-        window.SVGtoPDF || loadScript("/svg-to-pdfkit.js"),
+        window.PDFDocument || loadScript("./pdfkit.js"),
+        window.SVGtoPDF || loadScript("./svg-to-pdfkit.js"),
         Promise.all(Object.entries(FONTS).map(async ([family, url]) => {
             const response = await fetch(url);
             if (!response.ok) throw new Error(`Could not load ${family}.`);

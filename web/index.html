@@ -6,16 +6,16 @@
     <meta name="theme-color" content="#080808">
     <title>Verification Certificate | Document Verification</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Cpath d='M16 2 29 9v14l-13 7-13-7V9Z' fill='none' stroke='%23D4AF37'/%3E%3Ctext x='16' y='20' fill='%23E6C77B' font-family='serif' font-size='12' text-anchor='middle'%3EDV%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="/style.css">
-    <script defer src="/ethers.js"></script>
-    <script defer src="/qrcode.js"></script>
-    <script type="module" src="/app.js"></script>
+    <link rel="stylesheet" href="./style.css">
+    <script defer src="./ethers.js"></script>
+    <script defer src="./qrcode.js"></script>
+    <script type="module" src="./app.js"></script>
 </head>
 <body>
     <a class="skip-link" href="#verification-title">Skip to verification</a>
     <header class="masthead">
         <div class="shell masthead-inner">
-            <a class="identity" href="/">
+            <a class="identity" href="./">
                 <span class="monogram" aria-hidden="true">DV</span>
                 <span>Document Verification</span>
             </a>
@@ -38,7 +38,7 @@
                     <button type="button" id="download" disabled><svg aria-hidden="true"><use href="#icon-download"/></svg>Download PDF</button>
                     <button type="button" id="print" disabled><svg aria-hidden="true"><use href="#icon-print"/></svg>Print Certificate</button>
                     <button type="button" id="share" disabled><svg aria-hidden="true"><use href="#icon-link"/></svg>Share Verification Link</button>
-                    <button type="button" id="fullscreen"><svg aria-hidden="true"><use href="#icon-expand"/></svg>Fullscreen Preview</button>
+                    <button type="button" id="fullscreen" disabled><svg aria-hidden="true"><use href="#icon-expand"/></svg>Fullscreen Preview</button>
                 </div>
             </div>
             <div class="action-feedback">
@@ -49,7 +49,13 @@
                 </div>
             </div>
             <div class="sheet-tray">
-                <div class="sheet" id="certificate-sheet"></div>
+                <div class="sheet" id="certificate-sheet">
+                    <div class="preview-fallback" role="status">
+                        <span aria-hidden="true" class="monogram">DV</span>
+                        <h2>Certificate preview</h2>
+                        <p>The preview appears when the verifier loads. If this message stays visible, open the page served by <code>npm start</code> in Chrome or Edge.</p>
+                    </div>
+                </div>
             </div>
             <details id="record-details" class="record-details" hidden>
                 <summary>Read certificate details</summary>
@@ -63,8 +69,8 @@
                 <details class="samples">
                     <summary>Try a sample inspection record</summary>
                     <p>Use <code>INSP-2026-001</code> for either file.</p>
-                    <a href="/samples/original.pdf" download="inspection-original.pdf">Original PDF</a>
-                    <a href="/samples/edited.pdf" download="inspection-edited.pdf">Edited PDF</a>
+                    <a href="./samples/original.pdf" download="inspection-original.pdf">Original PDF</a>
+                    <a href="./samples/edited.pdf" download="inspection-edited.pdf">Edited PDF</a>
                 </details>
             </div>
             <div>
@@ -73,7 +79,7 @@
                     <input id="certificate-id" name="id" type="text" autocomplete="off" spellcheck="false" required>
                     <label for="pdf">Document PDF</label>
                     <input id="pdf" type="file" accept=".pdf,application/pdf" required>
-                    <button type="submit" class="button primary">Verify document</button>
+                    <button type="submit" class="button primary" disabled>Verify document</button>
                 </form>
                 <section id="result" class="result" role="status" aria-live="polite" aria-atomic="true" data-state="pending">
                     <span>Verification status</span>
