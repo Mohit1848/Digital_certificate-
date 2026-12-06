@@ -1,4 +1,5 @@
-output/pdf/BMSIT_Blockchain_Case_Study_Report.pdf
+report/
+screenshots/
 deployment.json
 tmp/
 dist/
