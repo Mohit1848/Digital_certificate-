@@ -15,12 +15,61 @@
     --verified: #22c55e;
     --failed: #efa39e;
     --rule: #353027;
+    --hover: #201b12;
+    --pressed: #2a2317;
+    --on-accent: #080808;
+    --primary-hover: #f5f1e8;
+    --on-primary-hover: #080808;
     --heading-font: Cinzel, Georgia, serif;
     --body-font: Inter, system-ui, sans-serif;
     --mono-font: "JetBrains Mono", monospace;
     background: var(--black);
     color: var(--text);
     font: 1rem/1.55 var(--body-font);
+}
+
+:root[data-theme="navy"] {
+    --black: #091529;
+    --surface: #122441;
+    --champagne: #a9ccff;
+    --antique: #6b91c9;
+    --text: #f1f6ff;
+    --muted: #b2c3db;
+    --rule: #324968;
+    --hover: #213957;
+    --pressed: #294668;
+    --on-accent: #091529;
+}
+
+:root[data-theme="emerald"] {
+    --black: #081c18;
+    --surface: #102b24;
+    --champagne: #a6e9ca;
+    --antique: #6fae94;
+    --text: #effaf5;
+    --muted: #b0cfc2;
+    --rule: #35564b;
+    --hover: #1b4034;
+    --pressed: #275344;
+    --on-accent: #081c18;
+}
+
+:root[data-theme="parchment"] {
+    color-scheme: light;
+    --black: #fcf7ee;
+    --surface: #fffdf9;
+    --champagne: #704415;
+    --antique: #9b764d;
+    --text: #2c241b;
+    --muted: #65584d;
+    --verified: #17633a;
+    --failed: #922e29;
+    --rule: #dac9b2;
+    --hover: #efe3d1;
+    --pressed: #e8d8bd;
+    --on-accent: #fffdf9;
+    --primary-hover: #4e2d0d;
+    --on-primary-hover: #fffdf9;
 }
 
 * { box-sizing: border-box; }
@@ -35,7 +84,18 @@ a { color: var(--champagne); text-underline-offset: .2em; }
 .masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
 .identity { display: inline-flex; align-items: center; gap: .75rem; color: var(--text); text-decoration: none; }
 .monogram { display: grid; place-items: center; flex: none; width: 2.5rem; aspect-ratio: 1; border: 1px solid var(--antique); color: var(--champagne); font: 1rem/1 var(--heading-font); }
-.registry-label, .format, .result > span {
+.theme-picker { display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: .82rem; }
+.theme-picker select {
+    min-height: 44px;
+    max-width: 100%;
+    padding: .45rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--antique);
+    border-radius: 2px;
+    font: inherit;
+}
+.format, .result > span {
     color: var(--muted);
     font-size: .75rem;
     letter-spacing: .12em;
@@ -65,11 +125,11 @@ button, .button {
     cursor: pointer;
     transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
 }
-button:hover:not(:disabled), .button:hover { border-color: var(--champagne); color: var(--champagne); background: #201b12; }
-button:active:not(:disabled), .button:active { background: #2a2317; }
+button:hover:not(:disabled), .button:hover { border-color: var(--champagne); color: var(--champagne); background: var(--hover); }
+button:active:not(:disabled), .button:active { background: var(--pressed); }
 button:disabled { color: var(--muted); border-color: var(--rule); cursor: default; }
-.primary { background: var(--champagne); border-color: var(--champagne); color: var(--black); }
-.primary:hover:not(:disabled) { background: var(--text); border-color: var(--text); color: var(--black); }
+.primary { background: var(--champagne); border-color: var(--champagne); color: var(--on-accent); }
+.primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--on-primary-hover); }
 button svg, .button svg {
     width: 1.05rem;
     height: 1.05rem;
@@ -144,7 +204,7 @@ input::file-selector-button {
     min-height: 44px;
     margin-right: .65rem;
     padding: .4rem .65rem;
-    background: #201b12;
+    background: var(--hover);
     border: 0;
     border-right: 1px solid var(--antique);
     color: var(--champagne);
@@ -186,7 +246,7 @@ body:has(#preview-dialog[open]) { overflow: hidden; }
     .verification { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 470px) {
-    .registry-label { display: none; }
+    .masthead-inner { flex-wrap: wrap; gap: .5rem; padding-block: .55rem; }
     .actions { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .actions button { justify-content: flex-start; padding-inline: .55rem; }
 }

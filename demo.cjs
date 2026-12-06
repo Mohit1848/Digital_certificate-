@@ -63,7 +63,7 @@ async function test(provider) {
     console.log("Passed: college-only writes, empty ID, zero hash, unknown ID, duplicate ID, issuance, and retained revocation.");
 }
 
-function serve() {
+function browserRoutes() {
     const routes = new Map([
         ["/", ["web/index.html", "text/html"]],
         ["/style.css", ["web/style.css", "text/css"]],
@@ -83,6 +83,11 @@ function serve() {
             `node_modules/@fontsource/${family}/files/${family}-latin-400-normal.woff`, "font/woff"
         ]);
     }
+    return routes;
+}
+
+function serve() {
+    const routes = browserRoutes();
     http.createServer((req, res) => {
         const route = routes.get(req.url.split("?", 1)[0]);
         if (req.method !== "GET" || !route) {
@@ -150,7 +155,11 @@ async function main() {
     }
 }
 
-main().catch((error) => {
-    console.error(error.shortMessage || error.message);
-    process.exitCode = 1;
-});
+module.exports = { browserRoutes };
+
+if (require.main === module) {
+    main().catch((error) => {
+        console.error(error.shortMessage || error.message);
+        process.exitCode = 1;
+    });
+}

@@ -1,5 +1,33 @@
 import { certificateFields, certificateSvg, FONTS } from "./certificate.js";
 
+const themePicker = document.querySelector("#theme");
+const themeColor = document.querySelector('meta[name="theme-color"]');
+
+function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    themePicker.value = theme;
+    const background = getComputedStyle(document.documentElement).getPropertyValue("--black").trim();
+    themeColor.content = background;
+}
+
+try {
+    const savedTheme = localStorage.getItem("verifier-theme");
+    if (Array.from(themePicker.options).some((option) => option.value === savedTheme)) {
+        applyTheme(savedTheme);
+    }
+} catch {
+    // Theme selection still works when browser storage is unavailable.
+}
+
+themePicker.addEventListener("change", () => {
+    applyTheme(themePicker.value);
+    try {
+        localStorage.setItem("verifier-theme", themePicker.value);
+    } catch {
+        // Keep the active theme for this page.
+    }
+});
+
 const form = document.querySelector("#verification");
 const idInput = document.querySelector("#certificate-id");
 const pdfInput = document.querySelector("#pdf");
@@ -83,7 +111,11 @@ async function verify(id, file) {
     try {
         if (!window.ethers) throw new Error("Run npm install and restart the verifier to load the registry library.");
         const response = await fetch("./deployment.json");
-        if (!response.ok) throw new Error("Deploy the registry with npm run deploy.");
+        if (!response.ok) {
+            const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+            throw new Error(local ? "Deploy the registry with npm run deploy." :
+                "This deployment has no public document registry configured.");
+        }
         const config = await response.json();
         provider = new ethers.JsonRpcProvider(config.rpc);
         const network = await provider.getNetwork();

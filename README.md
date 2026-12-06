@@ -75,6 +75,23 @@ The contract tests use the bundled Ganache 7.9.2 dependency. npm may report vuln
 npm.cmd install --save-exact ethers@6.13.5 ganache@7.9.2 solc@0.8.24
 ```
 
+## Deploy the verifier on Vercel
+
+Import this repository in Vercel. The included `vercel.json` builds the website into `dist/`. With no registry settings, the deployment opens as a frontend preview.
+
+For live verification, deploy `contracts/CertificateRegistry.sol` to a publicly reachable Ethereum-compatible testnet and register the sample ID and hash using the deploying issuer account. The Remix steps below show the contract inputs. In Remix, select the wallet-connected testnet environment for this deployment.
+
+Add these variables in the Vercel project settings, then redeploy.
+
+| Variable | Value |
+| --- | --- |
+| `PUBLIC_REGISTRY_RPC_URL` | Public HTTPS JSON-RPC URL that supports browser requests from the site |
+| `PUBLIC_REGISTRY_ADDRESS` | Deployed contract address on that network |
+| `PUBLIC_REGISTRY_ISSUER` | Address of the account that deployed the contract |
+| `PUBLIC_REGISTRY_CHAIN_ID` | Decimal chain ID for that network |
+
+These values are published to the browser. Use a public RPC URL and keep wallet keys and private credentials outside the Vercel build. Ganache at `127.0.0.1:7545` serves the local classroom demo.
+
 ## Remix VM fallback
 
 1. Open <https://remix.ethereum.org> and paste `contracts/CertificateRegistry.sol` into a new file. Select Solidity `0.8.24`. Under Advanced Configurations set the EVM version to `paris` and compile.
