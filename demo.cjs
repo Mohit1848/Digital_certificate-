@@ -7,8 +7,8 @@ const { ethers } = require("ethers");
 
 const chainId = 1337;
 const rpc = "http://127.0.0.1:7545";
-const sampleId = "RC-2026-001";
-const original = "output/pdf/certificate-original.pdf";
+const sampleId = "INSP-2026-001";
+const original = "output/pdf/inspection-original.pdf";
 const deploymentFile = path.join(__dirname, "deployment.json");
 const filePath = (file) => path.join(__dirname, file);
 const hash = (file) => "0x" + createHash("sha256").update(fs.readFileSync(file)).digest("hex");
@@ -71,7 +71,7 @@ function serve() {
         ["/ethers.js", ["node_modules/ethers/dist/ethers.umd.min.js", "text/javascript"]],
         ["/deployment.json", ["deployment.json", "application/json"]],
         ["/samples/original.pdf", [original, "application/pdf"]],
-        ["/samples/edited.pdf", ["output/pdf/certificate-edited.pdf", "application/pdf"]]
+        ["/samples/edited.pdf", ["output/pdf/inspection-edited.pdf", "application/pdf"]]
     ]);
     http.createServer((req, res) => {
         const route = routes.get(req.url);
@@ -123,7 +123,7 @@ async function main() {
             await (await registry.issue(sampleId, digest)).wait();
             const address = await registry.getAddress();
             fs.writeFileSync(deploymentFile, JSON.stringify({ address, college, chainId, rpc, abi }, null, 2));
-            console.log("Registry:", address, "| College:", college);
+            console.log("Registry:", address, "| Issuer:", college);
             console.log("Issued:", sampleId, "| SHA-256:", digest);
         } else if (id && ((command === "issue" && pdf) || command === "revoke")) {
             const config = JSON.parse(fs.readFileSync(deploymentFile, "utf8"));

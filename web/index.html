@@ -3,35 +3,58 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Certificate verification | BMSIT</title>
+    <title>Document Verification</title>
     <link rel="stylesheet" href="/style.css">
     <script defer src="/ethers.js"></script>
     <script defer src="/app.js"></script>
 </head>
 <body>
+    <header class="masthead">
+        <div class="shell identity">
+            <span class="monogram" aria-hidden="true">DV</span>
+            <div><strong>Document Verification</strong><span>Digital records registry</span></div>
+            <span class="demo">Demo</span>
+        </div>
+    </header>
+    <div class="banner">
+        <div class="shell">
+            <p class="eyebrow">Document registry</p>
+            <h1>Verify a document</h1>
+            <p>Check whether a PDF matches the registered original and whether its record is still active.</p>
+        </div>
+    </div>
     <main>
-        <header>
-            <p class="college">BMSIT · Classroom demo</p>
-            <h1>Verify a certificate</h1>
-            <p>Check whether a certificate PDF matches the college register and is still valid.</p>
-        </header>
+        <div class="workspace">
+        <div class="verification-panel">
         <form id="verification">
-            <label for="certificate-id">Certificate ID</label>
-            <input id="certificate-id" type="text" placeholder="RC-2026-001" required>
-            <label for="pdf">Certificate PDF</label>
+            <h2>Document details</h2>
+            <label for="certificate-id">Document ID</label>
+            <input id="certificate-id" type="text" placeholder="e.g. INSP-2026-001" spellcheck="false" required>
+            <label for="pdf">Document PDF</label>
             <input id="pdf" type="file" accept=".pdf,application/pdf" required>
-            <button type="submit">Verify certificate</button>
-            <p class="privacy">The PDF stays in your browser. No wallet is required.</p>
+            <button type="submit">Verify document</button>
         </form>
         <section id="result" class="result" role="status" aria-live="polite" aria-atomic="true">
+            <span class="result-label">Verification status</span>
             <strong id="outcome">Ready to verify</strong>
-            <p id="detail">Enter the certificate ID and choose a PDF.</p>
+            <p id="detail">Enter the document ID and choose a PDF.</p>
         </section>
-        <footer>
-            <p>Classroom samples · <code>RC-2026-001</code></p>
-            <a href="/samples/original.pdf" download="certificate-original.pdf">Original PDF</a>
-            <a href="/samples/edited.pdf" download="certificate-edited.pdf">Edited PDF</a>
-        </footer>
+        </div>
+        <aside class="help">
+            <section>
+                <h2>Before you verify</h2>
+                <p>Enter the document ID provided by the issuer. Select the PDF as issued, since edits can change the verification result.</p>
+                <p class="privacy">Your PDF stays in your browser. No wallet is required.</p>
+            </section>
+            <section class="samples">
+            <h2>Try an inspection record</h2>
+            <p>Use <code>INSP-2026-001</code> for both files.</p>
+            <a href="/samples/original.pdf" download="inspection-original.pdf">Original PDF</a>
+            <a href="/samples/edited.pdf" download="inspection-edited.pdf">Edited PDF</a>
+            </section>
+        </aside>
+        </div>
     </main>
+    <footer class="shell footer">Supports registered certificates, inspection records, licenses, and other PDFs.</footer>
 </body>
 </html>

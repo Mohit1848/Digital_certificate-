@@ -21,12 +21,12 @@ form.addEventListener("submit", async (event) => {
     const id = idInput.value;
     const file = pdfInput.files[0];
     if (!id.trim() || !file) {
-        show("error", "Certificate ID and PDF required", "Enter an ID and choose a certificate PDF.");
+        show("error", "Document ID and PDF required", "Enter an ID and choose a document PDF.");
         return;
     }
 
     for (const control of [idInput, pdfInput, submit]) control.disabled = true;
-    show("", "Checking certificate…", "Reading the college register.");
+    show("", "Checking document…", "Reading the document registry.");
     let provider;
     try {
         const response = await fetch("/deployment.json");
@@ -40,20 +40,20 @@ form.addEventListener("submit", async (event) => {
 
         const registry = new ethers.Contract(config.address, config.abi, provider);
         if ((await registry.college()) !== ethers.getAddress(config.college)) {
-            throw new Error("The registry does not match the configured college.");
+            throw new Error("The registry does not match the configured issuer.");
         }
 
         const record = await registry.certificates(id);
         if (record.pdfHash === ethers.ZeroHash) {
-            show("missing", "Certificate ID not found", "No certificate has been issued with this ID.");
+            show("missing", "Document ID not found", "No document has been registered with this ID.");
         } else if (record.revokedAt !== 0n) {
-            show("error", "Revoked", "The college has revoked this certificate.");
+            show("error", "Revoked", "The issuer has revoked this document record.");
         } else {
             const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
             if (ethers.hexlify(new Uint8Array(digest)) === record.pdfHash) {
-                show("success", "Verified", "This PDF matches the college record and the certificate is active.");
+                show("success", "Verified", "This PDF matches the registered original and the record is active.");
             } else {
-                show("error", "File does not match", "This PDF differs from the file the college registered.");
+                show("error", "File does not match", "This PDF differs from the file the document registryed.");
             }
         }
     } catch (error) {

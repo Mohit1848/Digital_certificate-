@@ -2,7 +2,7 @@
   "name": "certificate-verification-demo",
   "private": true,
   "scripts": {
-    "chain": "ganache --server.host 127.0.0.1 --chain.chainId 1337 --chain.hardfork shanghai --logging.quiet",
+    "chain": "ganache --server.host 127.0.0.1 --server.port 7545 --chain.chainId 1337 --chain.hardfork shanghai --logging.quiet",
     "test": "node demo.cjs test",
     "deploy": "node demo.cjs deploy",
     "issue": "node demo.cjs issue",
