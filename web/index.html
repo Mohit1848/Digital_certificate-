@@ -3,58 +3,102 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Document Verification</title>
+    <meta name="theme-color" content="#080808">
+    <title>Verification Certificate | Document Verification</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Cpath d='M16 2 29 9v14l-13 7-13-7V9Z' fill='none' stroke='%23D4AF37'/%3E%3Ctext x='16' y='20' fill='%23E6C77B' font-family='serif' font-size='12' text-anchor='middle'%3EDV%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="/style.css">
     <script defer src="/ethers.js"></script>
-    <script defer src="/app.js"></script>
+    <script defer src="/qrcode.js"></script>
+    <script type="module" src="/app.js"></script>
 </head>
 <body>
+    <a class="skip-link" href="#verification-title">Skip to verification</a>
     <header class="masthead">
-        <div class="shell identity">
-            <span class="monogram" aria-hidden="true">DV</span>
-            <div><strong>Document Verification</strong><span>Digital records registry</span></div>
-            <span class="demo">Demo</span>
+        <div class="shell masthead-inner">
+            <a class="identity" href="/">
+                <span class="monogram" aria-hidden="true">DV</span>
+                <span>Document Verification</span>
+            </a>
+            <span class="registry-label">Digital Records Registry</span>
         </div>
     </header>
-    <div class="banner">
-        <div class="shell">
-            <p class="eyebrow">Document registry</p>
-            <h1>Verify a document</h1>
-            <p>Check whether a PDF matches the registered original and whether its record is still active.</p>
-        </div>
-    </div>
-    <main>
-        <div class="workspace">
-        <div class="verification-panel">
-        <form id="verification">
-            <h2>Document details</h2>
-            <label for="certificate-id">Document ID</label>
-            <input id="certificate-id" type="text" placeholder="e.g. INSP-2026-001" spellcheck="false" required>
-            <label for="pdf">Document PDF</label>
-            <input id="pdf" type="file" accept=".pdf,application/pdf" required>
-            <button type="submit">Verify document</button>
-        </form>
-        <section id="result" class="result" role="status" aria-live="polite" aria-atomic="true">
-            <span class="result-label">Verification status</span>
-            <strong id="outcome">Ready to verify</strong>
-            <p id="detail">Enter the document ID and choose a PDF.</p>
+    <main class="shell">
+        <section aria-labelledby="preview-title" class="preview">
+            <div class="preview-heading">
+                <div>
+                    <h1 id="preview-title">Verification Certificate</h1>
+                    <p>Check a document against its registry record.</p>
+                </div>
+                <a class="button primary" id="verify-link" href="#verification-title"><svg aria-hidden="true"><use href="#icon-shield"/></svg>Verify Certificate</a>
+            </div>
+
+            <div class="certificate-toolbar">
+                <span class="format">A4 <span aria-hidden="true">/</span> Landscape</span>
+                <div class="actions" role="group" aria-label="Certificate actions">
+                    <button type="button" id="download" disabled><svg aria-hidden="true"><use href="#icon-download"/></svg>Download PDF</button>
+                    <button type="button" id="print" disabled><svg aria-hidden="true"><use href="#icon-print"/></svg>Print Certificate</button>
+                    <button type="button" id="share" disabled><svg aria-hidden="true"><use href="#icon-link"/></svg>Share Verification Link</button>
+                    <button type="button" id="fullscreen"><svg aria-hidden="true"><use href="#icon-expand"/></svg>Fullscreen Preview</button>
+                </div>
+            </div>
+            <div class="action-feedback">
+                <p id="action-status" role="status"></p>
+                <div id="share-fallback" hidden>
+                    <label for="share-url">Verification link</label>
+                    <input id="share-url" type="url" readonly>
+                </div>
+            </div>
+            <div class="sheet-tray">
+                <div class="sheet" id="certificate-sheet"></div>
+            </div>
+            <details id="record-details" class="record-details" hidden>
+                <summary>Read certificate details</summary>
+                <dl id="record-fields"></dl>
+            </details>
         </section>
-        </div>
-        <aside class="help">
-            <section>
-                <h2>Before you verify</h2>
-                <p>Enter the document ID provided by the issuer. Select the PDF as issued, since edits can change the verification result.</p>
-                <p class="privacy">Your PDF stays in your browser. No wallet is required.</p>
-            </section>
-            <section class="samples">
-            <h2>Try an inspection record</h2>
-            <p>Use <code>INSP-2026-001</code> for both files.</p>
-            <a href="/samples/original.pdf" download="inspection-original.pdf">Original PDF</a>
-            <a href="/samples/edited.pdf" download="inspection-edited.pdf">Edited PDF</a>
-            </section>
-        </aside>
-        </div>
+        <section class="verification" aria-labelledby="verification-title">
+            <div>
+                <h2 id="verification-title" tabindex="-1">Verify a document</h2>
+                <p>Use the exact ID provided by the issuer and select the issued PDF. The file stays in your browser.</p>
+                <details class="samples">
+                    <summary>Try a sample inspection record</summary>
+                    <p>Use <code>INSP-2026-001</code> for either file.</p>
+                    <a href="/samples/original.pdf" download="inspection-original.pdf">Original PDF</a>
+                    <a href="/samples/edited.pdf" download="inspection-edited.pdf">Edited PDF</a>
+                </details>
+            </div>
+            <div>
+                <form id="verification">
+                    <label for="certificate-id">Document ID</label>
+                    <input id="certificate-id" name="id" type="text" autocomplete="off" spellcheck="false" required>
+                    <label for="pdf">Document PDF</label>
+                    <input id="pdf" type="file" accept=".pdf,application/pdf" required>
+                    <button type="submit" class="button primary">Verify document</button>
+                </form>
+                <section id="result" class="result" role="status" aria-live="polite" aria-atomic="true" data-state="pending">
+                    <span>Verification status</span>
+                    <strong id="outcome">Ready to verify</strong>
+                    <p id="detail">Enter the document ID and choose a PDF.</p>
+                    <a id="view-result" href="#preview-title" hidden>View certificate preview</a>
+                </section>
+            </div>
+        </section>
     </main>
-    <footer class="shell footer">Supports registered certificates, inspection records, licenses, and other PDFs.</footer>
+    <dialog id="preview-dialog" aria-labelledby="fullscreen-title">
+        <div class="dialog-header">
+            <h2 id="fullscreen-title">Certificate preview</h2>
+            <button type="button" id="zoom" aria-pressed="false">Actual size</button>
+            <button type="button" id="close-preview" autofocus>Close preview</button>
+        </div>
+        <div class="fullscreen-sheet" id="fullscreen-sheet" tabindex="0" aria-label="Certificate preview area"></div>
+    </dialog>
+    <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22s7-3.3 7-10V5l-7-3-7 3v7c0 6.7 7 10 7 10Z M9 12l2 2 4-4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7zM16 11h1"/></symbol>
+        <symbol id="icon-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 6-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m2 8a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-1 1"/></symbol>
+        <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    </svg>
+    <noscript><p class="shell">Enable JavaScript to verify a document and view its certificate.</p></noscript>
 </body>
 </html>

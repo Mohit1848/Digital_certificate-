@@ -46,6 +46,10 @@ Download both inspection PDFs from the verifier page.
 | `INSP-2026-001` | Edited PDF | **File does not match** |
 | `UNKNOWN-001` | Either PDF | **Document ID not found** |
 
+After a successful match, the preview shows the verification certificate. Use **Download PDF** for an A4 landscape file with embedded fonts and vector artwork, or **Print Certificate** to open the system print dialog. Keep the browser's print headers and footers off for a full-page certificate.
+
+The QR code and **Share Verification Link** open a live registry lookup scoped to the document ID and registry deployment. A recipient can check whether the record is active or revoked and select the original PDF to verify its contents. Links generated at `127.0.0.1` are usable from the machine running the demo. Sharing across devices requires a reachable HTTPS verifier and a registry RPC reachable by recipients' browsers.
+
 To register another ID and test revocation, use a separate PowerShell window in the project folder. After the first command, verify the original with `DOC-2026-002`. After the second, repeat the verification to see **Revoked**.
 
 ```powershell

@@ -68,13 +68,23 @@ function serve() {
         ["/", ["web/index.html", "text/html"]],
         ["/style.css", ["web/style.css", "text/css"]],
         ["/app.js", ["web/app.js", "text/javascript"]],
+        ["/certificate.js", ["web/certificate.js", "text/javascript"]],
+        ["/certificate-pdf.js", ["web/certificate-pdf.js", "text/javascript"]],
         ["/ethers.js", ["node_modules/ethers/dist/ethers.umd.min.js", "text/javascript"]],
+        ["/qrcode.js", ["node_modules/qrcode-generator/dist/qrcode.js", "text/javascript"]],
+        ["/pdfkit.js", ["node_modules/pdfkit/js/pdfkit.standalone.js", "text/javascript"]],
+        ["/svg-to-pdfkit.js", ["node_modules/svg-to-pdfkit/source.js", "text/javascript"]],
         ["/deployment.json", ["deployment.json", "application/json"]],
         ["/samples/original.pdf", [original, "application/pdf"]],
         ["/samples/edited.pdf", ["output/pdf/inspection-edited.pdf", "application/pdf"]]
     ]);
+    for (const family of ["cinzel", "playfair-display", "inter", "jetbrains-mono"]) {
+        routes.set(`/fonts/${family}.woff`, [
+            `node_modules/@fontsource/${family}/files/${family}-latin-400-normal.woff`, "font/woff"
+        ]);
+    }
     http.createServer((req, res) => {
-        const route = routes.get(req.url);
+        const route = routes.get(req.url.split("?", 1)[0]);
         if (req.method !== "GET" || !route) {
             res.writeHead(404).end();
             return;
