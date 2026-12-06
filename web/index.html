@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Certificate verification | BMSIT</title>
+    <link rel="stylesheet" href="/style.css">
+    <script defer src="/ethers.js"></script>
+    <script defer src="/app.js"></script>
+</head>
+<body>
+    <main>
+        <header>
+            <p class="college">BMSIT · Classroom demo</p>
+            <h1>Verify a certificate</h1>
+            <p>Check whether a certificate PDF matches the college register and is still valid.</p>
+        </header>
+        <form id="verification">
+            <label for="certificate-id">Certificate ID</label>
+            <input id="certificate-id" type="text" placeholder="RC-2026-001" required>
+            <label for="pdf">Certificate PDF</label>
+            <input id="pdf" type="file" accept=".pdf,application/pdf" required>
+            <button type="submit">Verify certificate</button>
+            <p class="privacy">The PDF stays in your browser. No wallet is required.</p>
+        </form>
+        <section id="result" class="result" role="status" aria-live="polite" aria-atomic="true">
+            <strong id="outcome">Ready to verify</strong>
+            <p id="detail">Enter the certificate ID and choose a PDF.</p>
+        </section>
+        <footer>
+            <p>Classroom samples · <code>RC-2026-001</code></p>
+            <a href="/samples/original.pdf" download="certificate-original.pdf">Original PDF</a>
+            <a href="/samples/edited.pdf" download="certificate-edited.pdf">Edited PDF</a>
+        </footer>
+    </main>
+</body>
+</html>

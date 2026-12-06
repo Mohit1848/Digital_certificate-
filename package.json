@@ -1,0 +1,17 @@
+{
+  "name": "certificate-verification-demo",
+  "private": true,
+  "scripts": {
+    "chain": "ganache --server.host 127.0.0.1 --chain.chainId 1337 --chain.hardfork shanghai --logging.quiet",
+    "test": "node demo.cjs test",
+    "deploy": "node demo.cjs deploy",
+    "issue": "node demo.cjs issue",
+    "revoke": "node demo.cjs revoke",
+    "start": "node demo.cjs serve"
+  },
+  "dependencies": {
+    "ethers": "6.13.5",
+    "ganache": "7.9.2",
+    "solc": "0.8.24"
+  }
+}
